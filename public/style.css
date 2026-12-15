@@ -1,0 +1,175 @@
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffaf3;
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color: #6b3e26;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+/* Sections */
+section {
+    padding: 40px 8%;
+    text-align: center;
+}
+
+section h2 {
+    color: #6b3e26;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+/* Specials Container */
+#specials-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* Bakery Cards */
+.bake-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.bake-card h3 {
+    color: #6b3e26;
+    margin-bottom: 10px;
+}
+
+.bake-card p {
+    color: #666;
+}
+
+/* Testimonial Box */
+.testimonial-box {
+    background-color: white;
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.testimonial-box h3 {
+    color: #6b3e26;
+    margin-bottom: 15px;
+}
+
+.testimonial-box p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+button {
+    background-color: #6b3e26;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #8b5638;
+}
+
+/* Our Menu Section */
+#menu {
+    background-color: #fff3e6;
+}
+
+/* Search Bar */
+#menu-search {
+    width: 80%;
+    max-width: 500px;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* Category Filter Buttons */
+#category-filters {
+    margin-bottom: 25px;
+}
+
+.category-btn {
+    margin: 5px;
+}
+
+/* Active Category Button */
+.category-btn.active {
+    background-color: #c17b50;
+}
+
+/* Price Filter */
+.price-filter {
+    margin-bottom: 25px;
+}
+
+#max-price {
+    width: 180px;
+    padding: 10px;
+    margin-left: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* Menu Items Container */
+#menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* Menu Cards */
+.menu-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.menu-card h3 {
+    color: #6b3e26;
+    margin-bottom: 10px;
+}
+
+.menu-card p {
+    color: #666;
+    margin-bottom: 8px;
+}
+
+/* No Results Message */
+.no-results {
+    grid-column: 1 / -1;
+    color: #b33a3a;
+    font-weight: bold;
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOM's Cafe & Bakery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>MOM's Cafe & Bakery</h1>
+        <p>Freshly baked happiness, every day!</p>
+    </header>
+
+    <!-- Today's Fresh Bakes -->
+    <section id="specials">
+        <h2>Today's Fresh Bakes</h2>
+        <div id="specials-container">
+            <!-- Bakery cards will be added using JavaScript -->
+        </div>
+    </section>
+
+    <!-- Our Menu -->
+    <section id="menu">
+        <h2>Explore Our Menu</h2>
+
+        <!-- Search Bar -->
+        <input type="text" id="menu-search" placeholder="Search menu items...">
+
+        <!-- Category Filters -->
+        <div id="category-filters">
+            <button class="category-btn active" data-category="All">All</button>
+            <button class="category-btn" data-category="Cakes">Cakes</button>
+            <button class="category-btn" data-category="Pastries">Pastries</button>
+            <button class="category-btn" data-category="Drinks">Drinks</button>
+            <button class="category-btn" data-category="Cookies">Cookies</button>
+        </div>
+
+        <!-- Price Filter -->
+        <div class="price-filter">
+            <label for="max-price">Maximum Price (₹):</label>
+            <input type="number" id="max-price" placeholder="Enter maximum price" min="0">
+        </div>
+
+        <!-- Menu Items -->
+        <div id="menu-container">
+            <!-- Menu items will be added using JavaScript -->
+        </div>
+
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section id="testimonials">
+        <h2>What Our Customers Say</h2>
+
+        <div class="testimonial-box">
+            <h3 id="customer-name">Customer Name</h3>
+            <p id="customer-review">Customer review will appear here.</p>
+
+            <button id="prev-btn">Previous</button>
+            <button id="next-btn">Next</button>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
