@@ -1,128 +1,68 @@
 
-// Today's Fresh Bakes
-const specials = [
-    {
-        name: "Chocolate Cake",
-        description: "Rich and delicious chocolate cake.",
-        price: 450
-    },
-    {
-        name: "Butter Croissant",
-        description: "Freshly baked, crispy and buttery.",
-        price: 120
-    },
-    {
-        name: "Blueberry Muffin",
-        description: "Soft muffin filled with blueberries.",
-        price: 100
-    },
-    {
-        name: "Red Velvet Cupcake",
-        description: "Delicious cupcake with cream frosting.",
-        price: 150
-    }
-];
+// ==========================================
+// MOM's Cafe & Bakery - Main JavaScript
+// ==========================================
 
-// Get the specials container
-const specialsContainer = document.getElementById("specials-container");
 
-// Display bakery cards
-specials.forEach(function(item) {
-    const card = document.createElement("div");
-
-    card.classList.add("bake-card");
-
-    card.innerHTML = `
-        <h3>${item.name}</h3>
-        <p>${item.description}</p>
-        <p><strong>Price: ₹${item.price}</strong></p>
-    `;
-
-    specialsContainer.appendChild(card);
-});
-// Customer Testimonials
-const testimonials = [
-    {
-        name: "Rahul Sharma",
-        review: "Amazing cakes and excellent service. I loved the chocolate cake!"
-    },
-    {
-        name: "Priya Patel",
-        review: "The pastries are always fresh and delicious. Highly recommended!"
-    },
-    {
-        name: "Amit Verma",
-        review: "A wonderful cafe with tasty food and a lovely atmosphere."
-    },
-    {
-        name: "Neha Singh",
-        review: "Their cupcakes are my favourite. I will definitely visit again!"
-    }
-];
-
-// Menu Items
+// 1. MENU ITEMS
 const menuItems = [
     {
         name: "Chocolate Cake",
         description: "Rich chocolate cake with creamy frosting.",
         category: "Cakes",
-        price: 450
+        price: 450,
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800"
     },
     {
         name: "Black Forest Cake",
         description: "Delicious chocolate and cherry cake.",
         category: "Cakes",
-        price: 550
-    },
-    {
-        name: "Chocolate Pastry",
-        description: "Soft pastry filled with chocolate cream.",
-        category: "Pastries",
-        price: 120
+        price: 550,
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800"
     },
     {
         name: "Pineapple Pastry",
         description: "Fresh pineapple pastry with cream.",
         category: "Pastries",
-        price: 100
+        price: 100,
+        image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800"
     },
     {
         name: "Cold Coffee",
         description: "Refreshing chilled coffee.",
         category: "Drinks",
-        price: 150
+        price: 150,
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800"
     },
     {
         name: "Chocolate Milkshake",
         description: "Thick and creamy chocolate milkshake.",
         category: "Drinks",
-        price: 180
+        price: 180,
+        image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800"
     },
     {
         name: "Butter Cookies",
         description: "Crunchy and freshly baked cookies.",
         category: "Cookies",
-        price: 80
+        price: 80,
+        image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800"
     },
     {
         name: "Choco Chip Cookies",
         description: "Cookies loaded with chocolate chips.",
         category: "Cookies",
-        price: 100
+        price: 100,
+        image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800"
     }
 ];
 
-// Get HTML elements
+
+// 2. DISPLAY MENU ITEMS
 const menuContainer = document.getElementById("menu-container");
-const searchInput = document.getElementById("menu-search");
-const maxPriceInput = document.getElementById("max-price");
-const categoryButtons = document.querySelectorAll(".category-btn");
 
-// Selected category
-let selectedCategory = "All";
-
-// Display menu items
 function displayMenu(items) {
+
     menuContainer.innerHTML = "";
 
     if (items.length === 0) {
@@ -131,34 +71,52 @@ function displayMenu(items) {
         return;
     }
 
-    items.forEach(function(item) {
-        const card = document.createElement("div");
+    items.forEach(function (item) {
 
+        const card = document.createElement("div");
         card.classList.add("menu-card");
 
         card.innerHTML = `
+            <img
+                src="${item.image}"
+                alt="${item.name}"
+                class="menu-image"
+                onerror="this.style.display='none'"
+            >
+
             <h3>${item.name}</h3>
+
             <p>${item.description}</p>
-            <p>Category: ${item.category}</p>
-            <p><strong>Price: ₹${item.price}</strong></p>
+
+            <p><strong>Category:</strong> ${item.category}</p>
+
+            <p><strong>Price:</strong> ₹${item.price}</p>
         `;
 
         menuContainer.appendChild(card);
     });
 }
 
-// Filter menu items
-function filterMenu() {
-    const searchText = searchInput.value.toLowerCase();
-    const maxPrice = maxPriceInput.value;
 
-    const filteredItems = menuItems.filter(function(item) {
+// 3. MENU SEARCH AND FILTER
+let selectedCategory = "All";
+
+function filterMenu() {
+
+    const searchInput =
+        document.getElementById("menu-search").value.toLowerCase();
+
+    const maxPrice =
+        document.getElementById("max-price").value;
+
+    const filteredItems = menuItems.filter(function (item) {
+
         const matchesCategory =
             selectedCategory === "All" ||
             item.category === selectedCategory;
 
         const matchesSearch =
-            item.name.toLowerCase().includes(searchText);
+            item.name.toLowerCase().includes(searchInput);
 
         const matchesPrice =
             maxPrice === "" || item.price <= Number(maxPrice);
@@ -169,66 +127,231 @@ function filterMenu() {
     displayMenu(filteredItems);
 }
 
-// Category button clicks
-categoryButtons.forEach(function(button) {
-    button.addEventListener("click", function() {
-        selectedCategory = button.dataset.category;
 
-        categoryButtons.forEach(function(btn) {
+// Search event
+document.getElementById("menu-search")
+    .addEventListener("input", filterMenu);
+
+
+// Price filter event
+document.getElementById("max-price")
+    .addEventListener("input", filterMenu);
+
+
+// Category filter buttons
+const categoryButtons =
+    document.querySelectorAll(".category-btn");
+
+categoryButtons.forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+        categoryButtons.forEach(function (btn) {
             btn.classList.remove("active");
         });
 
         button.classList.add("active");
 
+        selectedCategory = button.dataset.category;
+
         filterMenu();
     });
 });
 
-// Search input
-searchInput.addEventListener("input", filterMenu);
 
-// Maximum price input
-maxPriceInput.addEventListener("input", filterMenu);
-
-// Display all menu items initially
+// Display all menu items when page loads
 displayMenu(menuItems);
 
-// Current testimonial number
+
+// 4. TESTIMONIAL SLIDER
+const testimonials = [
+    {
+        name: "Rahul Sharma",
+        message: "Amazing cakes and excellent service!"
+    },
+    {
+        name: "Priya Patel",
+        message: "The pastries are fresh and delicious."
+    },
+    {
+        name: "Amit Verma",
+        message: "A wonderful place for bakery lovers."
+    },
+    {
+        name: "Neha Singh",
+        message: "Loved the coffee and cookies!"
+    }
+];
+
 let currentTestimonial = 0;
 
-// Get HTML elements
-const customerName = document.getElementById("customer-name");
-const customerReview = document.getElementById("customer-review");
-const prevButton = document.getElementById("prev-btn");
-const nextButton = document.getElementById("next-btn");
+function displayTestimonial() {
 
-// Display testimonial
-function showTestimonial() {
-    customerName.textContent = testimonials[currentTestimonial].name;
-    customerReview.textContent = testimonials[currentTestimonial].review;
+    const testimonialName =
+        document.getElementById("testimonial-name");
+
+    const testimonialMessage =
+        document.getElementById("testimonial-message");
+
+    if (!testimonialName || !testimonialMessage) {
+        return;
+    }
+
+    testimonialName.textContent =
+        testimonials[currentTestimonial].name;
+
+    testimonialMessage.textContent =
+        testimonials[currentTestimonial].message;
 }
 
-// Next button
-nextButton.addEventListener("click", function() {
-    currentTestimonial++;
+const nextButton =
+    document.getElementById("next-testimonial");
 
-    if (currentTestimonial >= testimonials.length) {
-        currentTestimonial = 0;
-    }
+const previousButton =
+    document.getElementById("prev-testimonial");
 
-    showTestimonial();
-});
+if (nextButton) {
+    nextButton.addEventListener("click", function () {
 
-// Previous button
-prevButton.addEventListener("click", function() {
-    currentTestimonial--;
+        currentTestimonial++;
 
-    if (currentTestimonial < 0) {
-        currentTestimonial = testimonials.length - 1;
-    }
+        if (currentTestimonial >= testimonials.length) {
+            currentTestimonial = 0;
+        }
 
-    showTestimonial();
-});
+        displayTestimonial();
+    });
+}
 
-// Show first testimonial when page loads
-showTestimonial();
+if (previousButton) {
+    previousButton.addEventListener("click", function () {
+
+        currentTestimonial--;
+
+        if (currentTestimonial < 0) {
+            currentTestimonial = testimonials.length - 1;
+        }
+
+        displayTestimonial();
+    });
+}
+
+displayTestimonial();
+
+
+// 5. INQUIRY FORM VALIDATION AND API SUBMISSION
+const inquiryForm =
+    document.getElementById("inquiry-form");
+
+if (inquiryForm) {
+
+    inquiryForm.addEventListener("submit", async function (e) {
+
+        e.preventDefault();
+
+        const name =
+            document.getElementById("name").value.trim();
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const phone =
+            document.getElementById("phone").value.trim();
+
+        const message =
+            document.getElementById("message").value.trim();
+
+        const formMessage =
+            document.getElementById("form-message");
+
+
+        // Check empty fields
+        if (
+            name === "" ||
+            email === "" ||
+            phone === "" ||
+            message === ""
+        ) {
+
+            formMessage.style.color = "red";
+            formMessage.textContent = "Please fill in all fields.";
+
+            return;
+        }
+
+
+        // Validate phone number
+        const phonePattern = /^[0-9]{10}$/;
+
+        if (!phonePattern.test(phone)) {
+
+            formMessage.style.color = "red";
+            formMessage.textContent =
+                "Please enter a valid 10 digit phone number.";
+
+            return;
+        }
+
+
+        // Validate email
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+
+            formMessage.style.color = "red";
+            formMessage.textContent =
+                "Please enter a valid email address.";
+
+            return;
+        }
+
+
+        // Send inquiry to backend
+        try {
+
+            formMessage.style.color = "blue";
+            formMessage.textContent = "Submitting your inquiry...";
+
+            const response = await fetch("/api/inquiries", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    message: message
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+
+                formMessage.style.color = "green";
+                formMessage.textContent = result.message;
+
+                inquiryForm.reset();
+
+            } else {
+
+                formMessage.style.color = "red";
+                formMessage.textContent = result.message;
+            }
+
+        } catch (error) {
+
+            formMessage.style.color = "red";
+
+            formMessage.textContent =
+                "Unable to submit inquiry. Please try again.";
+
+            console.error("Inquiry Error:", error);
+        }
+
+    });
+}

@@ -173,3 +173,49 @@ button:hover {
     color: #b33a3a;
     font-weight: bold;
 }
+
+#contact {
+    background-color: #fffaf3;
+    text-align: center;
+}
+
+#inquiry-form {
+    max-width: 500px;
+    margin: 25px auto;
+}
+
+#inquiry-form input,
+#inquiry-from textarea,
+#message {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box;
+    border-radius: 10px;
+}
+
+#inquiry-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+#inquiry-form button {
+    width: 100%;
+    padding: 12px;
+}
+
+#form-message {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Menu Food Images */
+.menu-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
