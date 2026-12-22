@@ -244,6 +244,9 @@ const inquiryForm =
     document.getElementById("inquiry-form");
 
 if (inquiryForm) {
+    const submitButton = document.getElementById("submit-button");
+    const buttonText = document.getElementById("button-text");
+    const loadingSpinner = document.getElementById("loading-spinner");
 
     inquiryForm.addEventListener("submit", async function (e) {
 
@@ -304,7 +307,9 @@ if (inquiryForm) {
 
             return;
         }
-
+        submitButton.disabled = true;
+        buttonText.textContent = "Submitting...";
+        loadingSpinner.hidden = false;
 
         // Send inquiry to backend
         try {
@@ -344,13 +349,13 @@ if (inquiryForm) {
             }
 
         } catch (error) {
-
             formMessage.style.color = "red";
-
-            formMessage.textContent =
-                "Unable to submit inquiry. Please try again.";
-
+            formMessage.textContent = "Unable to submit inquiry. Please try again.";
             console.error("Inquiry Error:", error);
+        } finally {
+            submitButton.disabled = false;
+            buttonText.textContent = "Submit Inquiry";
+            loadingSpinner.hidden = true;
         }
 
     });

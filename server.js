@@ -4,8 +4,8 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
 const inquiryRoutes = require('./routes/inquiryRoutes')
-const adminRoutes = require('./routes/adminRoutes');
-
+const adminRoutes = require('./routes/adminRoutes')
+const menuRoutes = require('./routes/menuRoutes.js')
 // Load environment variables
 dotenv.config();
 
@@ -17,7 +17,7 @@ app.use(cors());
 app.use(express.json());
 app.use('/api/inquiries', inquiryRoutes);
 app.use('/api/admin', adminRoutes)
-
+app.use('/api/menu', menuRoutes);
 
 // Serve static files
 app.use(express.static('public'));
